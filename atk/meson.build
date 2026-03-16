@@ -65,6 +65,7 @@ atk_headers = [
   'atkutil.h',
   'atkvalue.h',
   'atkwindow.h',
+  'atk-autocleanups.h',
 ]
 
 install_headers(atk_headers + ['atk.h'], subdir: atk_api_path)
@@ -163,5 +164,5 @@ pkgconfig.generate(libatk,
   description: 'Accessibility Toolkit',
   subdirs: atk_api_name,
   filebase: 'atk',
-  requires: glib_dep,
+  libraries: glib_dep,
 )
